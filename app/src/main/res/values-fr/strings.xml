@@ -333,4 +333,7 @@
     <string name="riding_unmute">Réactiver le micro mesh</string>
     <string name="riding_fm_on">FM · %1$s</string>
     <string name="riding_music_level">Volume musique %1$d / %2$d</string>
+    <string name="pulse_appearance">Apparence</string>
+    <string name="pulse_wallpaper">Couleur du fond d\'écran</string>
+    <string name="pulse_wallpaper_subtitle">Utiliser la couleur de votre fond d\'écran comme couleur d\'accent au lieu de celle de l\'app</string>
 </resources>
