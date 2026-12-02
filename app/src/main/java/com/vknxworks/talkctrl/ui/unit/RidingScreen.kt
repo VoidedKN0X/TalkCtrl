@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import com.vknxworks.talkctrl.ui.theme.pulseBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -84,7 +85,7 @@ fun RidingScreen() {
     }
     BackHandler { nav.back() }
 
-    Column(Modifier.fillMaxSize().background(CtrlColors.Background).statusBarsPadding().navigationBarsPadding().padding(Gutter)) {
+    Column(Modifier.fillMaxSize().pulseBackground().statusBarsPadding().navigationBarsPadding().padding(Gutter)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.riding_mode), style = CtrlType.Label, color = CtrlColors.Muted)
