@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.nav
 
+import com.vknxworks.talkctrl.ui.theme.pulseBackground
 import com.vknxworks.talkctrl.ui.theme.PulseStatusBar
 import com.vknxworks.talkctrl.ui.theme.pulseGlow
 import com.vknxworks.talkctrl.ui.theme.LocalCtrlColors
@@ -77,7 +78,7 @@ import kotlinx.coroutines.flow.first
 
 @Composable
 fun AppRoot() {
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
         MainScaffold()
     }
 }
@@ -126,7 +127,7 @@ private fun MainScaffold() {
             if (maxWidth >= 600.dp) {
                 Row(Modifier.fillMaxSize()) {
                     NavigationRail(
-                        containerColor = MaterialTheme.colorScheme.background,
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
                         modifier = Modifier.fillMaxHeight().statusBarsPadding(),
                     ) {
                         Spacer(Modifier.weight(1f))
