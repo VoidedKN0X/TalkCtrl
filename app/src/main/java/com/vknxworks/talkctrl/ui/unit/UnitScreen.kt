@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import com.vknxworks.talkctrl.ui.theme.PulseRingHero
 import android.Manifest
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -123,20 +124,17 @@ fun UnitScreen() {
                 LinkState.IDLE -> R.string.not_connected
             },
         )
-        CtrlHeroCard(
-            label = stringResource(R.string.label_link),
-            modifier = Modifier.padding(horizontal = Gutter, vertical = 8.dp),
-            meta = if (unit.rfcomm) stringResource(R.string.via_rfcomm) else stringResource(R.string.via_ble),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                StatusTag(statusText, active = unit.connected)
-                Spacer(Modifier.weight(1f))
-                if (unit.battery != null) {
-                    Text(stringResource(R.string.battery_value, unit.battery), style = CtrlType.Readout, color = CtrlColors.Text)
-                }
-            }
-            if (unit.charging) Text(stringResource(R.string.charging), style = CtrlType.Data, color = CtrlColors.Muted)
-            Spacer(Modifier.size(14.dp))
+        // Pulse: the unit's battery as one glowing ring, the link under it.
+        PulseRingHero(
+            value = unit.battery?.toString() ?: "—",
+            unit = if (unit.battery != null) "%" else null,
+            label = stringResource(if (unit.charging) R.string.charging else R.string.battery),
+            fraction = (unit.battery ?: 0) / 100f,
+            line = statusText,
+            sub = if (unit.rfcomm) stringResource(R.string.via_rfcomm) else stringResource(R.string.via_ble),
+            modifier = Modifier.padding(vertical = 4.dp),
+        )
+        Column(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 8.dp)) {
             if (!granted) {
                 Text(stringResource(R.string.bt_permission_body), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
                 Spacer(Modifier.size(12.dp))

@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.nav
 
+import com.vknxworks.talkctrl.ui.theme.PulseStatusBar
 import com.vknxworks.talkctrl.ui.theme.pulseGlow
 import com.vknxworks.talkctrl.ui.theme.LocalCtrlColors
 import androidx.annotation.StringRes
@@ -153,6 +154,7 @@ private fun MainScaffold() {
             } else {
                 PhoneLayout(navController, showTabs = selectedIndex >= 0, selectedIndex = selectedIndex, onSelect = ::selectTab)
             }
+            PulseStatusBar(LocalCtrlColors.current.isDark)
         }
     }
 }
