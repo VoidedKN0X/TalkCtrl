@@ -1,4 +1,5 @@
 package com.vknxworks.talkctrl.ui.components
+import com.vknxworks.talkctrl.ui.theme.glass
 
 import com.vknxworks.talkctrl.ui.theme.PulseColors
 import androidx.compose.foundation.background
@@ -163,7 +164,7 @@ fun Group(
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(CtrlShapes.Card),
+                .glass(),
         ) {
             GroupDividers(content)
         }
