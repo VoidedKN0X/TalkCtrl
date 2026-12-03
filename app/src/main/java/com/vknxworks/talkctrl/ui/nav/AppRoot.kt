@@ -1,4 +1,5 @@
 package com.vknxworks.talkctrl.ui.nav
+import com.vknxworks.talkctrl.ui.theme.islandSource
 
 import com.vknxworks.talkctrl.ui.theme.pulseBackground
 import com.vknxworks.talkctrl.ui.theme.PulseStatusBar
@@ -183,7 +184,7 @@ private fun PhoneLayout(navController: NavHostController, showTabs: Boolean, sel
 
 @Composable
 private fun AppNavHost(navController: NavHostController) {
-    NavHost(navController, startDestination = UnitRoute) {
+    NavHost(navController, startDestination = UnitRoute, modifier = Modifier.islandSource()) {
         composable<UnitRoute> { UnitScreen() }
         composable<AudioRoute> { AudioScreen() }
         composable<RadioRoute> { RadioScreen() }
