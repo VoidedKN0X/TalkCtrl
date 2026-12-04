@@ -1,4 +1,7 @@
 package com.vknxworks.talkctrl.ui.unit
+import androidx.compose.runtime.LaunchedEffect
+import com.vknxworks.talkctrl.ui.theme.EggKind
+import com.vknxworks.talkctrl.ui.theme.rememberEgg
 
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,6 +56,12 @@ fun IntercomScreen() {
     // The unit doesn't report these back in a form TalkCtrl reads yet, so they show what you last sent.
     var muted by rememberSaveable { mutableStateOf(false) }
     var bridged by rememberSaveable { mutableStateOf(false) }
+    // Easter egg: leave the Intercom tab open in silence for two minutes and the crickets come out.
+    val cricketEgg = rememberEgg()
+    val crickets = stringResource(R.string.egg_crickets)
+    LaunchedEffect(unit.connected) {
+        if (unit.connected) { kotlinx.coroutines.delay(120_000); cricketEgg.fire(crickets, EggKind.Note) }
+    }
 
     TabPage(stringResource(R.string.tab_intercom), stringResource(R.string.label_intercom)) {
         if (!unit.connected) return@TabPage NotConnectedView(unit)
