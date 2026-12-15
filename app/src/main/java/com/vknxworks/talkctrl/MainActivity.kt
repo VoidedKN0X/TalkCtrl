@@ -20,17 +20,27 @@ import com.vknxworks.talkctrl.ui.nav.AppRoot
 import com.vknxworks.talkctrl.ui.theme.TalkCtrlTheme
 
 class MainActivity : ComponentActivity() {
+    private val handledIntents = HandledIntents()
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        handledIntents.save(outState)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null) take(intent)
+        if (handledIntents.shouldTake(savedInstanceState, intent)) {
+            handledIntents.taken(intent)
+            take(intent)
+        }
         secureBeforeFirstFrame()
         setContent { CtrlWindow(this) { AppRoot() } }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        handledIntents.taken(intent)
         setIntent(intent)
         take(intent)
     }
