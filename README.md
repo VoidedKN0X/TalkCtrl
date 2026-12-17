@@ -12,6 +12,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/TalkCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-unit.png" width="200" alt="Unit">
+<img src=".github/assets/screenshots/2-riding-mode.png" width="200" alt="Riding mode">
+<img src=".github/assets/screenshots/3-audio.png" width="200" alt="Audio">
+<img src=".github/assets/screenshots/4-radio.png" width="200" alt="Radio">
+</p>
+
 ## Features
 
 - **Connect over Bluetooth LE**, the way the Cardo app does on current units, with classic Bluetooth (RFCOMM) as a fallback in Settings. TalkCtrl remembers your unit and reconnects when you open it
