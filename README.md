@@ -58,21 +58,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 **Automatic updates:** on your phone, tap the Obtainium button above. Install [Obtainium](https://github.com/ImranR98/Obtainium) first; the button adds TalkCtrl and installs every new release for you. If the button doesn't open the app, add `https://github.com/VoidedKN0X/TalkCtrl` in Obtainium by hand.
 
-## Getting started
-
-1. Pair your Cardo unit with the phone in Android's Bluetooth settings as usual.
-2. Open TalkCtrl, allow **Nearby devices**, tap **Find units** and pick your unit.
-3. The **Unit** tab shows the battery, firmware and name, your profiles, firmware update and factory reset. **Audio**, **Radio** and **Intercom** hold the rest.
-4. **Settings** (profile picture): connection type and privacy.
-
-## Firmware updates
-
-**Check for update** sends one HTTPS request to `update.cardosystems.com/firmware/<model>/fw_info.json`, where `<model>` is the model you picked (for example `Packtalk_Edge`). **What's new** fetches `fw_release_notes.json` from the same folder, and **Download** fetches the firmware file the server names, in the voice prompt language you pick. That's all: no account, token, serial number or device ID, a fixed `User-Agent: TalkCtrl`, no cookies, and TalkCtrl refuses to download from any other address.
-
-You can also load a firmware file yourself (`.bin`, `.fot` or Cardo's `.tar.gz`) and tell TalkCtrl its version.
-
-The transfer uses Qualcomm's standard GAIA upgrade over Bluetooth LE, as the Cardo app does (GAIA v1/v2 for most units, GAIA v3 for Flow Lite, chosen from the model you pick): TalkCtrl asks the unit to get ready, unpacks Cardo's `.tar.gz`, then connects, syncs (so an interrupted transfer resumes where it stopped), sends the file in acknowledged chunks, lets the unit check it, restarts it into the new image and confirms the update. The unit checks Cardo's signature and keeps its old firmware until the new one is confirmed. **This transfer is not yet tested on a real unit.** Keep the screen on (TalkCtrl does that while the transfer screen is open), the unit close and charged to at least 50 %. If Android refuses to send a packet, TalkCtrl sends it once more after half a second; if that is refused too, it drops the Bluetooth link and reconnects, and the transfer resumes where the unit says it stopped, instead of sitting at the same percentage.
-
 ## Is it safe to install?
 
 - **Open source.** All of TalkCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -106,6 +91,21 @@ The transfer uses Qualcomm's standard GAIA upgrade over Bluetooth LE, as the Car
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+1. Pair your Cardo unit with the phone in Android's Bluetooth settings as usual.
+2. Open TalkCtrl, allow **Nearby devices**, tap **Find units** and pick your unit.
+3. The **Unit** tab shows the battery, firmware and name, your profiles, firmware update and factory reset. **Audio**, **Radio** and **Intercom** hold the rest.
+4. **Settings** (profile picture): connection type and privacy.
+
+## Firmware updates
+
+**Check for update** sends one HTTPS request to `update.cardosystems.com/firmware/<model>/fw_info.json`, where `<model>` is the model you picked (for example `Packtalk_Edge`). **What's new** fetches `fw_release_notes.json` from the same folder, and **Download** fetches the firmware file the server names, in the voice prompt language you pick. That's all: no account, token, serial number or device ID, a fixed `User-Agent: TalkCtrl`, no cookies, and TalkCtrl refuses to download from any other address.
+
+You can also load a firmware file yourself (`.bin`, `.fot` or Cardo's `.tar.gz`) and tell TalkCtrl its version.
+
+The transfer uses Qualcomm's standard GAIA upgrade over Bluetooth LE, as the Cardo app does (GAIA v1/v2 for most units, GAIA v3 for Flow Lite, chosen from the model you pick): TalkCtrl asks the unit to get ready, unpacks Cardo's `.tar.gz`, then connects, syncs (so an interrupted transfer resumes where it stopped), sends the file in acknowledged chunks, lets the unit check it, restarts it into the new image and confirms the update. The unit checks Cardo's signature and keeps its old firmware until the new one is confirmed. **This transfer is not yet tested on a real unit.** Keep the screen on (TalkCtrl does that while the transfer screen is open), the unit close and charged to at least 50 %. If Android refuses to send a packet, TalkCtrl sends it once more after half a second; if that is refused too, it drops the Bluetooth link and reconnects, and the transfer resumes where the unit says it stopped, instead of sitting at the same percentage.
+
 ## App lock
 
 Turn the app lock on under **Settings > Privacy and security > App lock**. It's off until you turn it on.
@@ -127,6 +127,10 @@ Turn the app lock on under **Settings > Privacy and security > App lock**. It's 
 - The serial number is shown on the phone only (after a tap) and never sent anywhere.
 - The remembered unit (its Bluetooth address and name), your profiles and settings are in TalkCtrl's private storage. Android backups don't include them, and TalkCtrl is left out of Android's cloud backup and its phone-to-phone transfer.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/TalkCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## How TalkCtrl is made
 
