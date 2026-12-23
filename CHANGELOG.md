@@ -4,6 +4,26 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.11.0 (2026-12-23)
+
+Seen on a Galaxy S9 with the code of this version, without a unit: the update from 0.10.2 with a changed setting kept, tapping the Unit tab again to go to the top, turning the Bluetooth log on, "Save the log" opening Android's file picker, and the Unit and Settings pages in English dark, German light, French large text and Dutch landscape. Not tried: anything with a unit connected (so also messages in the log and a saved log file), the Radio page's buttons, and turning the phone in the middle of something.
+
+### Added
+- **A Bluetooth log for bug reports** (Settings › Help with a problem, off until you turn it on). It keeps the last 500 messages between TalkCtrl and the unit in memory, and saves them to a file you choose. The unit's serial number, name, Bluetooth address and speed-dial number are left out. Nothing is sent, and the log is gone when you turn it off or TalkCtrl closes.
+- **Tap the tab you're on to go back to the top** of its page (the side rail in landscape does the same).
+
+### Fixed
+- **Largest text sizes:** the names of settings are no longer cut after two lines.
+- **Turning the phone** no longer starts the page you were on again.
+- **The selected tab's name** in the bottom bar could stay hidden after it hadn't fit once; it now shows whenever there is room.
+- **Side rail (landscape, tablets):** tab names keep a margin and end in an ellipsis instead of touching the edge.
+- **Radio:** "Turn off" and "Tune to…" are the same height.
+- **Settings rows:** a switch's icon has the same tile as the rows around it, and rows that only tell you something show their whole text.
+- Text fields ask the keyboard not to learn from what you type.
+
+### Behind the scenes
+- Releases are now signed with APK Signature Scheme v3 as well as v2 (same key: installs as an update). Every release build is checked for unexpected permissions, libraries with known vulnerabilities and logging, and the unit tests run before a release is built.
+
 ## v0.10.2 (2026-12-15)
 
 Checked on a phone with a debug build before this release was published: Back, the bottom bar, landscape, large text and Dutch. The fix for opening the app from a notification after Android closed it is covered by unit tests only, and the settings switch change is checked in code only.

@@ -339,4 +339,15 @@
     <string name="island_reduce_transparency_subtitle">Solid panels instead of glass, nothing blurred</string>
     <!-- Easter eggs -->
     <string name="egg_crickets">…🦗 crickets 🦗…</string>
+
+    <!-- Bluetooth log -->
+    <string name="group_log">Help with a problem</string>
+    <string name="log_keep">Keep a Bluetooth log</string>
+    <string name="log_keep_sub">The messages between TalkCtrl and the unit, for a bug report</string>
+    <string name="log_save">Save the log</string>
+    <string name="log_footer">Off until you turn it on. The log stays in memory, holds the last 500 messages and is gone when you turn it off or TalkCtrl closes. The unit\'s serial number, name, Bluetooth address and speed-dial number are left out. Nothing is sent: you choose where the file goes.</string>
+    <plurals name="log_messages">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
 </resources>

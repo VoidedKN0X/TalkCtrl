@@ -37,6 +37,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Settings file:** export TalkCtrl's settings and FM station names and import them, after seeing what will be replaced. Never includes your unit's address, name or serial number or the app lock's PIN
 - **Factory reset**, with a confirmation
 - **Firmware update:** check Cardo's update server for your model, read what's new, download, or load a `.bin`, `.fot` or `.tar.gz` file yourself. Installed with Qualcomm's standard GAIA upgrade, with progress, Abort and resume. TalkCtrl refuses firmware that isn't newer than the unit's and needs at least 50 % battery
+- **Bluetooth log for a bug report** (off until you turn it on): the last 500 messages between TalkCtrl and the unit, kept in memory and saved only to a file you choose, without the serial number, name, Bluetooth address or speed-dial number
+- **Tap a tab again** to go back to the top of its page
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (all off until you turn them on)
 - **English, Dutch, French and German:** TalkCtrl follows your phone's language (Dutch, French or German when the phone is set to one of them, English otherwise). Android's per-app language setting lists them too
 - **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, high contrast, one accent colour per app (or your wallpaper's), your phone's own font and JetBrains Mono

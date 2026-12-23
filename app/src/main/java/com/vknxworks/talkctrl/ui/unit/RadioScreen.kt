@@ -1,5 +1,7 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import androidx.compose.foundation.layout.heightIn
+import com.vknxworks.talkctrl.ui.nav.RadioRoute
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -64,7 +66,7 @@ fun RadioScreen() {
     val japan = unit.user?.fmRegion == 1
     val range = if (japan) 76.0..95.0 else 87.5..108.0
 
-    TabPage(stringResource(R.string.tab_radio), stringResource(R.string.label_fm)) {
+    TabPage(RadioRoute, stringResource(R.string.tab_radio), stringResource(R.string.label_fm)) {
         if (!unit.connected) return@TabPage NotConnectedView(unit)
         if (unit.caps?.fm == false) {
             WarningCard(stringResource(R.string.fm_not_on_unit), Icons.Outlined.WarningAmber, Modifier.padding(horizontal = Gutter, vertical = 6.dp))
@@ -94,7 +96,7 @@ fun RadioScreen() {
                     onClick = { send { c.link.send(Caip.control(if (on) Caip.Ev.FM_OFF else Caip.Ev.FM_ON)) } },
                     modifier = Modifier.weight(1f),
                 )
-                CtrlSecondaryButton(onClick = { tuning = true }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.fm_tune_to)) }
+                CtrlSecondaryButton(onClick = { tuning = true }, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) { Text(stringResource(R.string.fm_tune_to)) }
             }
             Spacer(Modifier.size(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

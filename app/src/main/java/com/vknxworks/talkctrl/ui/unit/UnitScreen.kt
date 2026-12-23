@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import com.vknxworks.talkctrl.ui.nav.UnitRoute
 import com.vknxworks.talkctrl.ui.theme.PulseRingHero
 import android.Manifest
 import android.widget.Toast
@@ -115,7 +116,7 @@ fun UnitScreen() {
     var profileSlot by remember { mutableStateOf<ProfileSlot?>(null) }
 
     val title = unit.name ?: settings.unitName ?: stringResource(R.string.no_unit)
-    TabPage(title, stringResource(R.string.label_unit)) {
+    TabPage(UnitRoute, title, stringResource(R.string.label_unit)) {
         val statusText = stringResource(
             when (unit.link) {
                 LinkState.CONNECTED -> R.string.status_connected

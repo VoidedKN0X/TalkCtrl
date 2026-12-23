@@ -381,4 +381,15 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <!-- Easter eggs -->
     <string name="egg_crickets">…🦗 krekels 🦗…</string>
+
+    <!-- Bluetooth log -->
+    <string name="group_log">Hulp bij een probleem</string>
+    <string name="log_keep">Een Bluetooth-logboek bijhouden</string>
+    <string name="log_keep_sub">De berichten tussen TalkCtrl en het toestel, voor een foutmelding</string>
+    <string name="log_save">Het logboek opslaan</string>
+    <string name="log_footer">Uit tot je het aanzet. Het logboek blijft in het geheugen, bevat de laatste 500 berichten en is weg als je het uitzet of TalkCtrl sluit. Het serienummer, de naam, het Bluetooth-adres en het snelkiesnummer van het toestel worden weggelaten. Er wordt niets verstuurd: jij kiest waar het bestand komt.</string>
+    <plurals name="log_messages">
+        <item quantity="one">%d bericht</item>
+        <item quantity="other">%d berichten</item>
+    </plurals>
 </resources>

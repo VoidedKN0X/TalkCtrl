@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import com.vknxworks.talkctrl.ui.nav.AudioRoute
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.GraphicEq
@@ -28,7 +29,7 @@ fun AudioScreen() {
     val c = LocalContext.current.container
     val unit = rememberUnit()
     val send = rememberSender()
-    TabPage(stringResource(R.string.tab_audio), stringResource(R.string.label_sound)) {
+    TabPage(AudioRoute, stringResource(R.string.tab_audio), stringResource(R.string.label_sound)) {
         if (!unit.connected) return@TabPage NotConnectedView(unit)
         val v = unit.volumes
         val u = unit.user

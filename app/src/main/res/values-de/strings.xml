@@ -340,4 +340,15 @@
     <string name="island_reduce_transparency_subtitle">Feste Flächen statt Glas, nichts verschwommen</string>
     <!-- Easter eggs -->
     <string name="egg_crickets">…🦗 Grillen 🦗…</string>
+
+    <!-- Bluetooth log -->
+    <string name="group_log">Hilfe bei einem Problem</string>
+    <string name="log_keep">Bluetooth-Protokoll führen</string>
+    <string name="log_keep_sub">Die Nachrichten zwischen TalkCtrl und dem Gerät, für einen Fehlerbericht</string>
+    <string name="log_save">Protokoll speichern</string>
+    <string name="log_footer">Aus, bis du es einschaltest. Das Protokoll bleibt im Arbeitsspeicher, enthält die letzten 500 Nachrichten und ist weg, wenn du es ausschaltest oder TalkCtrl beendet wird. Seriennummer, Name, Bluetooth-Adresse und Kurzwahlnummer des Geräts werden weggelassen. Es wird nichts gesendet: Du wählst, wohin die Datei kommt.</string>
+    <plurals name="log_messages">
+        <item quantity="one">%d Nachricht</item>
+        <item quantity="other">%d Nachrichten</item>
+    </plurals>
 </resources>

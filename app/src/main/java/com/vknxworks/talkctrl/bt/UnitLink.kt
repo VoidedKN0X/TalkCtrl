@@ -86,6 +86,9 @@ class UnitLink(private val context: Context) {
     val messages = MutableSharedFlow<Caip.Message>(extraBufferCapacity = 64)
     private val raw = MutableSharedFlow<ByteArray>(extraBufferCapacity = 64)
 
+    /** The messages to and from the unit, when you turned the log on in Settings. */
+    val log = ExchangeLog()
+
     private var gatt: BluetoothGatt? = null
     private var writeChar: BluetoothGattCharacteristic? = null
     private var socket: BluetoothSocket? = null
@@ -147,6 +150,7 @@ class UnitLink(private val context: Context) {
     /** Queues one CAIP message. False when not connected. */
     fun send(msg: ByteArray): Boolean {
         if (gatt == null && socket == null) return false
+        log.sent(msg)
         val s = socket
         if (s != null) {
             scope.launch(Dispatchers.IO) {
@@ -241,7 +245,10 @@ class UnitLink(private val context: Context) {
         }
 
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
-            if (c.uuid == Caip.NOTIFY) raw.tryEmit(value.copyOf())
+            if (c.uuid == Caip.NOTIFY) {
+                log.received(value)
+                raw.tryEmit(value.copyOf())
+            }
         }
     }
 
@@ -268,7 +275,10 @@ class UnitLink(private val context: Context) {
                 while (true) {
                     val n = s.inputStream.read(buf)
                     if (n < 0) break
-                    splitRfcomm(buf.copyOf(n)).forEach { raw.tryEmit(it) }
+                    splitRfcomm(buf.copyOf(n)).forEach {
+                        log.received(it)
+                        raw.tryEmit(it)
+                    }
                 }
             } catch (_: IOException) {
             }

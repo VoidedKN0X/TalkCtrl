@@ -340,4 +340,16 @@
     <string name="island_reduce_transparency_subtitle">Des panneaux pleins au lieu du verre, sans flou</string>
     <!-- Easter eggs -->
     <string name="egg_crickets">…🦗 grillons 🦗…</string>
+
+    <!-- Bluetooth log -->
+    <string name="group_log">Aide en cas de problème</string>
+    <string name="log_keep">Tenir un journal Bluetooth</string>
+    <string name="log_keep_sub">Les messages entre TalkCtrl et l\'appareil, pour un rapport de bug</string>
+    <string name="log_save">Enregistrer le journal</string>
+    <string name="log_footer">Désactivé tant que vous ne l\'activez pas. Le journal reste en mémoire, contient les 500 derniers messages et disparaît quand vous le désactivez ou que TalkCtrl se ferme. Le numéro de série, le nom, l\'adresse Bluetooth et le numéro abrégé de l\'appareil sont omis. Rien n\'est envoyé : vous choisissez où va le fichier.</string>
+    <plurals name="log_messages">
+        <item quantity="one">%d message</item>
+        <item quantity="many">%d messages</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
 </resources>

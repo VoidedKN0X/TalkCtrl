@@ -61,6 +61,7 @@ fun SettingsScreen() {
             BatteryGroup(settings)
             PrivacyAndSecurityGroup(settings)
             BackupGroup()
+            LogGroup()
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.vknxworks.talkctrl.ui.unit
 
+import com.vknxworks.talkctrl.ui.nav.ScrollToTopOnReselect
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -54,11 +55,13 @@ fun rememberUnit(): UnitState {
     return s
 }
 
-/** A main tab: wordmark, profile picture, big title, then scrolling content above the bottom bar. */
+/** A main tab ([tab] is its route; tapping it again goes back to the top): wordmark, profile picture, big title, then scrolling content above the bottom bar. */
 @Composable
-fun TabPage(title: String, label: String? = null, content: @Composable ColumnScope.() -> Unit) {
+fun TabPage(tab: Any, title: String, label: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    ScrollToTopOnReselect(tab, scroll)
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).bottomClearance()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).bottomClearance()) {
             TabTitle(title, label = label)
             content()
         }

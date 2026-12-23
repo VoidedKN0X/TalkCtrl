@@ -1,4 +1,5 @@
 package com.vknxworks.talkctrl.ui.unit
+import com.vknxworks.talkctrl.ui.nav.IntercomRoute
 import androidx.compose.runtime.LaunchedEffect
 import com.vknxworks.talkctrl.ui.theme.EggKind
 import com.vknxworks.talkctrl.ui.theme.rememberEgg
@@ -63,7 +64,7 @@ fun IntercomScreen() {
         if (unit.connected) { kotlinx.coroutines.delay(120_000); cricketEgg.fire(crickets, EggKind.Note) }
     }
 
-    TabPage(stringResource(R.string.tab_intercom), stringResource(R.string.label_intercom)) {
+    TabPage(IntercomRoute, stringResource(R.string.tab_intercom), stringResource(R.string.label_intercom)) {
         if (!unit.connected) return@TabPage NotConnectedView(unit)
         val caps = unit.caps
 
