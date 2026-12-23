@@ -37,7 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.talkctrl.R
 import com.vknxworks.talkctrl.bt.FoundUnit
@@ -320,9 +320,10 @@ private fun ScanSheet(onDismiss: () -> Unit, onPick: (FoundUnit) -> Unit) {
     val found by c.scanner.found.collectAsStateWithLifecycle()
     val scanning by c.scanner.scanning.collectAsStateWithLifecycle()
     var showAll by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) {
+    // Searching costs a lot of battery: only while this sheet is in front, not after you leave the app.
+    LifecycleResumeEffect(Unit) {
         c.scanner.start()
-        onDispose { c.scanner.stop() }
+        onPauseOrDispose { c.scanner.stop() }
     }
     val list = if (showAll) found else found.filter { it.cardo }
     CtrlBottomSheet(onDismissRequest = onDismiss) {

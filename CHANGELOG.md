@@ -4,6 +4,13 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.11.1 (2026-12-23)
+
+Seen on a Galaxy S9 with the code of this version, without a unit: the update from 0.11.0 with a changed setting kept, and all four tabs opening. That the search stops was only checked in the code, not on a phone.
+
+### Fixed
+- **The Bluetooth search kept running after you left the app** from the "Find units" page, which costs battery. It now stops when you leave and starts again when you come back to that page.
+
 ## v0.11.0 (2026-12-23)
 
 Seen on a Galaxy S9 with the code of this version, without a unit: the update from 0.10.2 with a changed setting kept, tapping the Unit tab again to go to the top, turning the Bluetooth log on, "Save the log" opening Android's file picker, and the Unit and Settings pages in English dark, German light, French large text and Dutch landscape. Not tried: anything with a unit connected (so also messages in the log and a saved log file), the Radio page's buttons, and turning the phone in the middle of something.
