@@ -4,6 +4,13 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.11.2 (2026-12-23)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9 without a unit: updating from 0.11.1 with a changed setting kept, the button below in four languages at the largest text size, and the search with a made-up unit in place of real Bluetooth: the app's own log shows it stopping when you leave the app, starting again when you come back and stopping when the page is closed. Not tried: a real search and a real unit.
+
+### Fixed
+- **"Allow nearby devices" is readable in full at the largest text sizes.** In French the button's text was cut off; it now goes on to a second line.
+
 ## v0.11.1 (2026-12-23)
 
 Seen on a Galaxy S9 with the code of this version, without a unit: the update from 0.11.0 with a changed setting kept, and all four tabs opening. That the search stops was only checked in the code, not on a phone.

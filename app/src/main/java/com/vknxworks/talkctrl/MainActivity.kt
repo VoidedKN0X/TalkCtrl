@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (BuildConfig.BUILD_TYPE != "release" && intent.getBooleanExtra("pretend_search", false)) container.scanner.pretend = true
         if (handledIntents.shouldTake(savedInstanceState, intent)) {
             handledIntents.taken(intent)
             take(intent)
