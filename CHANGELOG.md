@@ -4,6 +4,18 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.11.3 (2026-12-24)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.11.2 with the app lock on, the right PIN and a second start, in builds shrunk like the released ones, without a unit. In a debug build: a wrong PIN, the page for a lost key, that trying the PIN there doesn't count as a wrong try, and the digits with the phone on its side. The way back in with a fingerprint or by resetting the lock is the same code as in the other apps of the series; it was not tried in this app itself.
+
+### Fixed
+- **"Wrong PIN" for the right PIN after a phone update.** The PIN is checked with a key in the phone's secure hardware, and after a system update some phones can't use that key any more. TalkCtrl now asks the hardware itself. If the key is lost, the lock screen says so, your fingerprint opens it, and you choose a PIN again; your units and settings stay. Without a fingerprint, the phone's screen lock lets you reset the lock and keep everything. If the secure storage only didn't answer, it says that instead, and it doesn't count as a wrong try.
+- With the phone on its side, the PIN digits are next to the dots instead of below the edge of the screen.
+
+### Security
+- New keys are no longer made in the separate security chip but in the phone's ordinary secure hardware, and a key that still works moves over by itself at the next unlock with the PIN. This gives up some protection against someone who takes the phone apart, for keys that survive a phone update.
+- The PIN's key is only replaced after the new copy was read back and opened, and nothing is deleted before that.
+
 ## v0.11.2 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9 without a unit: updating from 0.11.1 with a changed setting kept, the button below in four languages at the largest text size, and the search with a made-up unit in place of real Bluetooth: the app's own log shows it stopping when you leave the app, starting again when you come back and stopping when the page is closed. Not tried: a real search and a real unit.
