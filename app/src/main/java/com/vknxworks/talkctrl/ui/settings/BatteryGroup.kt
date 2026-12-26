@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.vknxworks.talkctrl.R
 import com.vknxworks.talkctrl.container
@@ -27,6 +28,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun BatteryGroup(settings: AppSettings) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     var wanted by remember { mutableIntStateOf(0) }
     fun save(level: Int) {
@@ -34,7 +36,7 @@ fun BatteryGroup(settings: AppSettings) {
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) save(wanted)
-        else Toast.makeText(context, context.getString(R.string.low_battery_no_permission), Toast.LENGTH_LONG).show()
+        else Toast.makeText(context, texts.getString(R.string.low_battery_no_permission), Toast.LENGTH_LONG).show()
     }
     Group(stringResource(R.string.group_notifications), footer = stringResource(R.string.low_battery_footer)) {
         GroupChoice(

@@ -317,7 +317,7 @@
     <string name="group_notifications">Benachrichtigungen</string>
     <string name="low_battery">Warnung bei schwachem Akku</string>
     <string name="low_battery_at">Bei %1$d %%</string>
-    <string name="low_battery_footer">Eine Benachrichtigung, wenn der Akku deines Geräts diesen Stand erreicht, einmal pro Absinken (erneut nach dem Laden oder wenn er wieder 5 Prozent darüber liegt). Das funktioniert, solange TalkCtrl mit dem Gerät verbunden ist, geöffnet oder im Hintergrund, und Android TalkCtrl laufen lässt. Es wird nichts zusätzlich an das Gerät gesendet.</string>
+    <string name="low_battery_footer" formatted="false">Eine Benachrichtigung, wenn der Akku deines Geräts diesen Stand erreicht, einmal pro Absinken (erneut nach dem Laden oder wenn er wieder 5 Prozent darüber liegt). Das funktioniert, solange TalkCtrl mit dem Gerät verbunden ist, geöffnet oder im Hintergrund, und Android TalkCtrl laufen lässt. Es wird nichts zusätzlich an das Gerät gesendet.</string>
     <string name="low_battery_no_permission">Ohne die Berechtigung, Benachrichtigungen anzuzeigen, kann TalkCtrl dich nicht warnen. Du kannst sie in den Android-Einstellungen der App erlauben.</string>
     <string name="low_battery_title">Geräte-Akku bei %1$d %%</string>
     <string name="low_battery_text">Lade deine Gegensprechanlage bald auf.</string>

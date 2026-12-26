@@ -9,6 +9,7 @@ import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,6 +29,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun LogGroup() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val log = c.link.log
     val on by log.on.collectAsStateWithLifecycle()
@@ -38,7 +40,7 @@ fun LogGroup() {
         val header = "TalkCtrl ${BuildConfig.VERSION_NAME}, protocol ${unit.caipVersion ?: "?"}, firmware ${unit.firmware?.let { "${it.major}.${it.minor}" } ?: "?"}, ${if (unit.rfcomm) "classic Bluetooth" else "Bluetooth LE"}"
         c.appScope.launch {
             val ok = runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(log.text(header).toByteArray()) } != null }.getOrDefault(false)
-            withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(if (ok) R.string.file_saved else R.string.file_save_failed), Toast.LENGTH_SHORT).show() }
+            withContext(Dispatchers.Main) { Toast.makeText(context, texts.getString(if (ok) R.string.file_saved else R.string.file_save_failed), Toast.LENGTH_SHORT).show() }
         }
     }
     Group(stringResource(R.string.group_log), footer = stringResource(R.string.log_footer)) {

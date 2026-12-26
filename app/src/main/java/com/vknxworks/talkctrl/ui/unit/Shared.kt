@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -118,6 +119,7 @@ fun LevelRow(title: String, value: Int, max: Int, enabled: Boolean = true, value
 @Composable
 fun rememberSender(): ((() -> Boolean) -> Unit) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     return remember(context) {
         { action ->
             val ok = try {
@@ -125,7 +127,7 @@ fun rememberSender(): ((() -> Boolean) -> Unit) {
             } catch (_: IllegalArgumentException) {
                 false
             }
-            if (!ok) Toast.makeText(context, context.getString(R.string.send_failed), Toast.LENGTH_SHORT).show()
+            if (!ok) Toast.makeText(context, texts.getString(R.string.send_failed), Toast.LENGTH_SHORT).show()
         }
     }
 }

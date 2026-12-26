@@ -34,6 +34,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -84,6 +85,7 @@ private const val MIN_BATTERY = 50
 @Composable
 fun UpdateScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val scope = rememberCoroutineScope()
     val unit = rememberUnit()
@@ -117,7 +119,7 @@ fun UpdateScreen() {
             val name = displayName(context, uri) ?: ""
             val lower = name.lowercase()
             if (!lower.endsWith(".bin") && !lower.endsWith(".fot") && !FirmwareFile.isTarGz(lower)) {
-                error = context.getString(R.string.upd_wrong_file)
+                error = texts.getString(R.string.upd_wrong_file)
                 return@launch
             }
             val raw = File(context.cacheDir, "firmware-picked")
@@ -131,7 +133,7 @@ fun UpdateScreen() {
             }
             val dest = if (ok && raw.length() > 0L) prepareFirmware(context, raw, lower) else null
             if (dest == null) {
-                error = context.getString(R.string.upd_file_read_failed)
+                error = texts.getString(R.string.upd_file_read_failed)
                 return@launch
             }
             error = null
@@ -184,7 +186,7 @@ fun UpdateScreen() {
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (_: Exception) {
-                                error = context.getString(R.string.upd_check_failed)
+                                error = texts.getString(R.string.upd_check_failed)
                             }
                             checking = false
                         }
@@ -211,7 +213,7 @@ fun UpdateScreen() {
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (_: Exception) {
-                                error = context.getString(R.string.upd_check_failed)
+                                error = texts.getString(R.string.upd_check_failed)
                             }
                         }
                     })
@@ -230,7 +232,7 @@ fun UpdateScreen() {
                                 if (downloadPct != null) return@GroupRow
                                 val url = UpdateServer.firmwareUrl(i, language.urlKey)
                                 if (url == null) {
-                                    error = context.getString(R.string.upd_other_host)
+                                    error = texts.getString(R.string.upd_other_host)
                                     return@GroupRow
                                 }
                                 downloadPct = 0
@@ -240,15 +242,15 @@ fun UpdateScreen() {
                                         UpdateServer.download(url, dest) { done, total -> if (total > 0) downloadPct = (done * 100 / total).toInt() }
                                         val fw = prepareFirmware(context, dest, url.path.lowercase())
                                         if (fw == null) {
-                                            error = context.getString(R.string.upd_file_read_failed)
+                                            error = texts.getString(R.string.upd_file_read_failed)
                                         } else {
-                                            picked = Picked(fw, i.version, context.getString(R.string.upd_from_server, i.versionText))
+                                            picked = Picked(fw, i.version, texts.getString(R.string.upd_from_server, i.versionText))
                                             error = null
                                         }
                                     } catch (e: CancellationException) {
                                         throw e
                                     } catch (_: Exception) {
-                                        error = context.getString(R.string.upd_download_failed)
+                                        error = texts.getString(R.string.upd_download_failed)
                                     }
                                     downloadPct = null
                                 }
@@ -305,7 +307,7 @@ fun UpdateScreen() {
     askVersion?.let { f ->
         VersionDialog(versionGuess, onDismiss = { askVersion = null }) { v ->
             askVersion = null
-            picked = Picked(f, v, context.getString(R.string.upd_from_file, v.toString()))
+            picked = Picked(f, v, texts.getString(R.string.upd_from_file, v.toString()))
         }
     }
     if (confirmStart) {

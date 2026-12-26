@@ -317,7 +317,7 @@
     <string name="group_notifications">Notifications</string>
     <string name="low_battery">Alerte de batterie faible</string>
     <string name="low_battery_at">À %1$d %%</string>
-    <string name="low_battery_footer">Une notification quand la batterie de votre unité atteint ce niveau, une fois par baisse (à nouveau après une charge ou quand elle remonte de 5 % au-dessus). Cela fonctionne tant que TalkCtrl est connecté à l\'unité, ouvert ou en arrière-plan, et qu\'Android laisse TalkCtrl tourner. Rien de plus n\'est envoyé à l\'unité.</string>
+    <string name="low_battery_footer" formatted="false">Une notification quand la batterie de votre unité atteint ce niveau, une fois par baisse (à nouveau après une charge ou quand elle remonte de 5 % au-dessus). Cela fonctionne tant que TalkCtrl est connecté à l\'unité, ouvert ou en arrière-plan, et qu\'Android laisse TalkCtrl tourner. Rien de plus n\'est envoyé à l\'unité.</string>
     <string name="low_battery_no_permission">Sans l\'autorisation d\'afficher des notifications, TalkCtrl ne peut pas vous avertir. Vous pouvez l\'autoriser dans les paramètres Android de l\'appli.</string>
     <string name="low_battery_title">Batterie de l\'unité à %1$d %%</string>
     <string name="low_battery_text">Rechargez bientôt votre intercom.</string>

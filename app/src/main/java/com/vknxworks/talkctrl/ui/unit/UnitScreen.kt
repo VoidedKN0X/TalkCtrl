@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -85,6 +86,7 @@ private val BT_PERMISSIONS = arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifes
 @Composable
 fun UnitScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -240,7 +242,7 @@ fun UnitScreen() {
         NameDialog(stringResource(R.string.rename_unit), unit.name.orEmpty(), onDismiss = { renaming = false }) { n ->
             renaming = false
             if (n.toByteArray().size > Caip.NAME_MAX_BYTES) {
-                Toast.makeText(context, context.getString(R.string.name_too_long), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, texts.getString(R.string.name_too_long), Toast.LENGTH_SHORT).show()
             } else send { c.link.rename(n) }
         }
     }
@@ -263,7 +265,7 @@ fun UnitScreen() {
             onApply = { data ->
                 profileSlot = null
                 val parsed = parseProfile(data)
-                if (parsed == null) Toast.makeText(context, context.getString(R.string.send_failed), Toast.LENGTH_SHORT).show()
+                if (parsed == null) Toast.makeText(context, texts.getString(R.string.send_failed), Toast.LENGTH_SHORT).show()
                 else send { c.link.applyRecords(parsed.first, parsed.second) }
             },
             onSave = {
@@ -271,10 +273,10 @@ fun UnitScreen() {
                 val u = unit.user
                 val v = unit.volumes
                 if (u == null || v == null) {
-                    Toast.makeText(context, context.getString(R.string.profile_nothing_to_save), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, texts.getString(R.string.profile_nothing_to_save), Toast.LENGTH_SHORT).show()
                 } else {
                     scope.launch { c.settings.update { s -> s.copy(profiles = s.profiles + (slot to profileString(u, v))) } }
-                    Toast.makeText(context, context.getString(R.string.profile_saved), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, texts.getString(R.string.profile_saved), Toast.LENGTH_SHORT).show()
                 }
             },
         )

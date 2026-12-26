@@ -295,7 +295,7 @@
     <string name="group_notifications">Meldingen</string>
     <string name="low_battery">Waarschuwing bij lage batterij</string>
     <string name="low_battery_at">Bij %1$d %%</string>
-    <string name="low_battery_footer">Een melding als de batterij van je unit dit niveau bereikt, één keer per daling (opnieuw na het opladen of als ze 5 % hoger komt). Werkt terwijl TalkCtrl met de unit verbonden is, open of op de achtergrond, zolang Android TalkCtrl laat draaien. Er wordt niets extra naar de unit gestuurd.</string>
+    <string name="low_battery_footer" formatted="false">Een melding als de batterij van je unit dit niveau bereikt, één keer per daling (opnieuw na het opladen of als ze 5 % hoger komt). Werkt terwijl TalkCtrl met de unit verbonden is, open of op de achtergrond, zolang Android TalkCtrl laat draaien. Er wordt niets extra naar de unit gestuurd.</string>
     <string name="low_battery_no_permission">Zonder toestemming om meldingen te tonen kan TalkCtrl je niet waarschuwen. Je kunt het toestaan in de Android-instellingen van de app.</string>
     <string name="low_battery_title">Batterij van de unit op %1$d %%</string>
     <string name="low_battery_text">Laad je intercom binnenkort op.</string>
