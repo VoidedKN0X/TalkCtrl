@@ -6,7 +6,6 @@ import com.vknxworks.talkctrl.bt.LinkState
 import com.vknxworks.talkctrl.bt.Scanner
 import com.vknxworks.talkctrl.bt.UnitLink
 import com.vknxworks.talkctrl.data.lock.LockVault
-import com.vknxworks.talkctrl.data.settings.AppSettings
 import com.vknxworks.talkctrl.data.settings.SettingsRepository
 import com.vknxworks.talkctrl.protocol.FirmwareFile
 import com.vknxworks.talkctrl.ui.common.hasPermission
@@ -120,9 +119,8 @@ class AppContainer(val context: Context) {
         withContext(Dispatchers.Default) { vault.setUp(pin) }
     }
 
-    fun disableLock() {
-        vault.disable()
-    }
+    /** After the PIN was confirmed. Nothing is sealed with the lock here. Throws, still on, when it can't or the app locked. */
+    fun disableLock() = vault.turnOff()
 
     /**
      * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
@@ -134,12 +132,19 @@ class AppContainer(val context: Context) {
     /**
      * "Forgot PIN?": the PIN can't be recovered, so TalkCtrl's settings (the remembered unit and saved
      * profiles) are reset and the lock turned off. Nothing on the unit is changed.
+     * False: something couldn't be deleted or saved, and the lock stays on; it can be done again.
      */
-    suspend fun forgetEverything() {
+    suspend fun forgetEverything(): Boolean {
         link.disconnect()
-        settings.update { AppSettings() }
-        vault.disable()
+        // The lock last; when that can't be saved it stays on.
+        try {
+            settings.safe.wipe()
+            vault.disable()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         AppLock.markUnlocked()
+        return true
     }
 
     fun onLocked() {

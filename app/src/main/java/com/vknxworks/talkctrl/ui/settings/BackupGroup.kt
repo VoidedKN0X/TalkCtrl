@@ -44,17 +44,18 @@ import java.time.OffsetDateTime
 fun BackupGroup() {
     val context = LocalContext.current
     val c = context.container
-    var exportProfiles by remember { mutableStateOf(true) }
+    var exportProfiles by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
     var pending by remember { mutableStateOf<Pair<SettingsFile, List<String>>?>(null) }
 
     val exportPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         val profiles = exportProfiles
         c.appScope.launch {
-            val s = c.settings.settings.value
+            // From what is saved: Android may have started TalkCtrl anew while the place was being chosen.
+            val s = c.settings.known()
             val now = OffsetDateTime.now().toString()
-            val file = if (profiles) SettingsFile.profilesOf(s, BuildConfig.VERSION_NAME, now) else SettingsFile.settingsOf(s, BuildConfig.VERSION_NAME, now)
-            val ok = runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(SettingsFile.encode(file).toByteArray()) } != null }.getOrDefault(false)
+            val file = s?.let { if (profiles) SettingsFile.profilesOf(it, BuildConfig.VERSION_NAME, now) else SettingsFile.settingsOf(it, BuildConfig.VERSION_NAME, now) }
+            val ok = file != null && runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(SettingsFile.encode(file).toByteArray()) } != null }.getOrDefault(false)
             withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(if (ok) R.string.file_saved else R.string.file_save_failed), Toast.LENGTH_SHORT).show() }
         }
     }
@@ -67,12 +68,13 @@ fun BackupGroup() {
                     if (bytes.size > 64 * 1024) null else SettingsFile.decode(bytes.decodeToString())
                 }
             }.getOrNull()
-            val cur = c.settings.settings.value
+            val cur = c.settings.known()
             val canNotify = context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
-            val next = file?.applyTo(cur, canNotify)
+            val next = cur?.let { file?.applyTo(it, canNotify) }
             withContext(Dispatchers.Main) {
                 when {
-                    file == null || next == null -> Toast.makeText(context, context.getString(R.string.file_invalid), Toast.LENGTH_LONG).show()
+                    file != null && cur == null -> Toast.makeText(context, R.string.settings_unreadable, Toast.LENGTH_LONG).show()
+                    file == null || cur == null || next == null -> Toast.makeText(context, context.getString(R.string.file_invalid), Toast.LENGTH_LONG).show()
                     next == cur -> Toast.makeText(context, context.getString(R.string.file_same), Toast.LENGTH_SHORT).show()
                     else -> pending = file to changes(context, cur, next)
                 }
@@ -106,8 +108,9 @@ fun BackupGroup() {
                     c.appScope.launch {
                         // Applied to what is saved at this moment, so nothing outside the file is undone.
                         val canNotify = context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
-                        c.settings.update { file.applyTo(it, canNotify) }
-                        withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.imported), Toast.LENGTH_SHORT).show() }
+                        val done = c.settings.update { file.applyTo(it, canNotify) }
+                        // What couldn't be saved says so itself.
+                        if (done) withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.imported), Toast.LENGTH_SHORT).show() }
                     }
                 }) { Text(stringResource(R.string.import_replace), color = CtrlColors.AccentText) }
             },

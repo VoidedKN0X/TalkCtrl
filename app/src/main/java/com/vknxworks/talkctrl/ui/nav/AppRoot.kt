@@ -84,6 +84,9 @@ import kotlinx.coroutines.flow.first
 
 @Composable
 fun AppRoot() {
+    val c = androidx.compose.ui.platform.LocalContext.current.container
+    if (com.vknxworks.talkctrl.ui.lock.AppLock.request == null) com.vknxworks.talkctrl.ui.components.SettingsNotice(c.settings.safe)
+    com.vknxworks.talkctrl.ui.components.NotSavedNotice(c.settings.notSaved)
     Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
         MainScaffold()
     }

@@ -4,6 +4,23 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.11.4 (2026-12-26)
+
+### Changed
+- **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
+
+### Fixed
+- **A damaged settings file no longer silently turns your settings back to the standard ones.** TalkCtrl now says that it can't read them, with "Try again" and "Start over", and changes nothing meanwhile. Until then "Hide in screenshots" and "Hide in recent apps" count as on, and the app locks at once when you leave it. TalkCtrl doesn't connect to your unit by itself until they can be read.
+- No export is written while the settings can't be read, and one made after Android ended TalkCtrl while you chose the place has your own settings in it, not the standard ones. It also still knows then whether you chose the profiles or the settings.
+- "Forgot PIN?" only turns the lock off when the settings are really deleted. When that fails, it says so and the lock stays on.
+- A setting that can't be saved, for example because the phone's storage is full, says so. Before, the switch only jumped back.
+- Turning the lock off is refused when the app locks at that same moment.
+- Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
+- The PIN keys no longer move when a longer message comes or goes.
+
+### Security
+- **A damaged lock file no longer opens the app.** Android reads such a file as an empty one, so TalkCtrl took it for "no app lock". The lock is now saved in two places with a checksum. If one is damaged, the other counts and your PIN keeps working. If both are, the app stays locked.
+
 ## v0.11.3 (2026-12-24)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.11.2 with the app lock on, the right PIN and a second start, in builds shrunk like the released ones, without a unit. In a debug build: a wrong PIN, the page for a lost key, that trying the PIN there doesn't count as a wrong try, and the digits with the phone on its side. The way back in with a fingerprint or by resetting the lock is the same code as in the other apps of the series; it was not tried in this app itself.
