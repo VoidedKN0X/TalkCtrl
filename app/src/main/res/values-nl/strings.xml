@@ -421,4 +421,13 @@
         <item quantity="one">%d bericht</item>
         <item quantity="other">%d berichten</item>
     </plurals>
+    <!-- The same in Dutch. -->
+    <string name="rssi">%1$d dBm</string>
+    <string name="riding_fm_on">FM · %1$s</string>
+    <!-- The same in Dutch. -->
+    <string name="app_name">TalkCtrl</string>
+    <string name="source_subtitle">github.com/VoidedKN0X/TalkCtrl</string>
+    <string name="licence_subtitle">GNU General Public License v3.0</string>
+    <string name="about_footer">TalkCtrl %1$s · VKNXWorks</string>
+    <string name="label_lock_brand">VKNXWorks · Ctrl</string>
 </resources>
