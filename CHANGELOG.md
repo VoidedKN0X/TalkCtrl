@@ -4,7 +4,9 @@ What changed in each TalkCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.11.4 (2026-12-26)
+## v0.11.4 (2026-12-27)
+
+Checked before this release was published. On a Samsung Galaxy S9 with a build like the released one: updated from 0.11.3 with the app lock on, where the PIN and the settings were kept and a wrong PIN was refused; Back pressed twice while a new PIN was being saved; the lock turned off, and on again after a restart; the PIN page on its side in German at the largest text, also turned in the middle of a PIN; the main pages opened; the settings saved to a file and taken back. On an Android emulator with a test build: settings saved after Android had ended TalkCtrl behind its file page; settings that can't be read, where no file was written and an earlier one stayed as it was; damaged settings with "Try again" and "Start over"; a damaged lock file, where the PIN still worked, and its copy damaged as well, where TalkCtrl stayed locked; a setting that couldn't be saved; a pretended fingerprint in Android's own prompt, where the switch asked for the PIN first; and "Forgot PIN?" with a real screen lock, which changed nothing until the screen lock was given. **Not tried:** a real finger, "Forgot PIN?" on a phone with a screen lock, a phone with full storage, a connection to a real unit.
 
 ### Changed
 - **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
@@ -19,6 +21,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 - The PIN keys no longer move when a longer message comes or goes.
 - After a wrong PIN, some of the keys you had pressed lost their background.
 - An export that can't be made leaves no empty file behind.
+- The log is only kept while TalkCtrl runs. When Android ended the app while you chose a place for it, a file with only the first line was left. Now nothing is saved then.
 
 ### Security
 - **A damaged lock file no longer opens the app.** Android reads such a file as an empty one, so TalkCtrl took it for "no app lock". The lock is now saved in two places with a checksum. If one is damaged, the other counts and your PIN keeps working. If both are, the app stays locked.

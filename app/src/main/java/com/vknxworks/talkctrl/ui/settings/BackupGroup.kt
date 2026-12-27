@@ -57,8 +57,9 @@ fun BackupGroup() {
             val s = c.settings.known()
             val now = OffsetDateTime.now().toString()
             val file = s?.let { if (profiles) SettingsFile.profilesOf(it, BuildConfig.VERSION_NAME, now) else SettingsFile.settingsOf(it, BuildConfig.VERSION_NAME, now) }
-            if (file == null) withContext(Dispatchers.IO) { com.vknxworks.talkctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
-            val ok = file != null && runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(SettingsFile.encode(file).toByteArray()) } != null }.getOrDefault(false)
+            val ok = file != null && runCatching { withContext(Dispatchers.IO) { val text = SettingsFile.encode(file).toByteArray(); com.vknxworks.talkctrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text) } } }.isSuccess
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.talkctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             withContext(Dispatchers.Main) { Toast.makeText(context, texts.getString(if (ok) R.string.file_saved else R.string.file_save_failed), Toast.LENGTH_SHORT).show() }
         }
     }

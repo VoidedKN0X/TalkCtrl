@@ -39,7 +39,16 @@ fun LogGroup() {
         val unit = c.link.state.value
         val header = "TalkCtrl ${BuildConfig.VERSION_NAME}, protocol ${unit.caipVersion ?: "?"}, firmware ${unit.firmware?.let { "${it.major}.${it.minor}" } ?: "?"}, ${if (unit.rfcomm) "classic Bluetooth" else "Bluetooth LE"}"
         c.appScope.launch {
-            val ok = runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(log.text(header).toByteArray()) } != null }.getOrDefault(false)
+            val ok = runCatching {
+                withContext(Dispatchers.IO) {
+                    // Android may have ended TalkCtrl behind its file page. The log was only in memory, so it's gone: a file with nothing in it isn't one.
+                    if (!log.on.value) error("the log is gone")
+                    val text = log.text(header).toByteArray()
+                    com.vknxworks.talkctrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text) }
+                }
+            }.isSuccess
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.talkctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             withContext(Dispatchers.Main) { Toast.makeText(context, texts.getString(if (ok) R.string.file_saved else R.string.file_save_failed), Toast.LENGTH_SHORT).show() }
         }
     }
