@@ -41,7 +41,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Tap a tab again** to go back to the top of its page
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (all off until you turn them on)
 - **English, Dutch, French and German:** TalkCtrl follows your phone's language (Dutch, French or German when the phone is set to one of them, English otherwise). Android's per-app language setting lists them too
-- **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, high contrast, one accent colour per app (or your wallpaper's), your phone's own font and JetBrains Mono
+- **Ctrl Tonal look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (or your wallpaper's), your phone's own fonts
+- **Short vibrations** when you switch tabs, flip a switch or type your PIN; a firmer one when you press a big button in Riding mode and after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 **Not in TalkCtrl:** Live Intercom and other cloud or internet features, Cardo accounts, paid feature unlocks, crash detection and SOS. VOX on/off and mesh private chat are shown but greyed out until they can be confirmed on a real unit.
 
@@ -162,8 +163,6 @@ You need [Android Studio](https://developer.android.com/studio), or JDK 17 or ne
 
 TalkCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/TalkCtrl/issues/new/choose). If you have a Cardo unit, telling which features work on it helps the most. Starring the repo helps too.
 
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
-
 ## The Ctrl series
 
 Native apps for self-hosted services and everyday tools, all with the same design. Most of them exist for Android and for Linux phones (postmarketOS / Phosh). The Android apps install from their Releases page or the [CtrlF-Droid](https://github.com/VoidedKN0X/CtrlF-Droid) F-Droid repo, the Linux apps with apk from the [Ctrl apk repository](https://github.com/VoidedKN0X/ctrl-apk).
@@ -227,4 +226,4 @@ Native apps for self-hosted services and everyday tools, all with the same desig
 
 TalkCtrl is licensed under the [GNU General Public License v3.0](LICENSE). © VKNXWorks
 
-Font, bundled in the app (nothing is downloaded): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License 1.1 ([FONT-LICENSE-JetBrainsMono.txt](FONT-LICENSE-JetBrainsMono.txt)). Everything else uses your phone's own font.
+The app uses your phone's own fonts; none are bundled.
