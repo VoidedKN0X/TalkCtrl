@@ -10,7 +10,6 @@ Checked before this release was published, with builds shrunk like the released 
 
 ### Fixed
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
-- **With the phone on its side, the panel of a sound profile scrolls to its last button.**
 - With large text, titles get more lines instead of ending in dots.
 - **While you type in a question, the field stays in sight and the buttons come right after it.** Before, they were behind the keyboard, with large text and with the phone on its side.
 - While a list is open at the bottom of the screen, the letters of the status bar follow a change between light and dark.
