@@ -7,6 +7,8 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -304,7 +306,7 @@ private fun parseProfile(s: String): Pair<UserConfig, Volumes>? {
 @Composable
 private fun ProfileSheet(slot: ProfileSlot, saved: String?, onDismiss: () -> Unit, onApply: (String) -> Unit, onSave: () -> Unit) {
     CtrlBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(slot.label), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.profile_sheet_body), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
             if (saved != null) CtrlButton(stringResource(R.string.profile_apply), onClick = { onApply(saved) }, modifier = Modifier.fillMaxWidth())
